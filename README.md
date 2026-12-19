@@ -1,1 +1,1 @@
-# gs-stone-scratch-card
+# GS Stone Jewelry
