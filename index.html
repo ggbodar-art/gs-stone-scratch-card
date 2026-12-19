@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GS Stone Jewelry | Scratch & Reveal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#34415e,#101522 72%);font-family:Arial,sans-serif;color:#fff}
+.wrap{width:min(100%,430px);text-align:center}.brand{font-size:14px;letter-spacing:3px;color:#e9c879;font-weight:800}.tag{font-size:12px;color:#d6d8df;margin:8px 0 17px}
+.langs{display:flex;justify-content:center;gap:8px;margin:0 0 15px}.langs button{margin:0;padding:9px 13px;border:1px solid #c6a75b;background:#202b40;color:#fff;border-radius:20px;font-weight:700;cursor:pointer}.langs button.active{background:#d7b45d;color:#172033}
+.card{border:1px solid #d7b45d;border-radius:22px;padding:24px 18px;background:linear-gradient(145deg,#fff9e9,#f2dfb2);color:#1d2230;box-shadow:0 18px 55px #0008}
+.eyebrow{font-size:10px;letter-spacing:1.6px;color:#87651d;font-weight:bold}.headline{font-family:Georgia,serif;font-size:29px;margin:10px 0 6px;color:#1e293b}.hint{font-size:13px;color:#596171;margin:0 0 16px}
+.scratch-area{height:178px;position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#fff,#f7e9c5);border:1px solid #d9bd7b}
+.reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}.reveal .amount{font-family:Georgia,serif;font-size:43px;font-weight:bold;color:#936814}.reveal .msg{font-size:13px;line-height:1.5;color:#3d4655;margin-top:5px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.instruction{font-size:12px;color:#6c5b35;margin:13px 0 0}.terms{font-size:10px;line-height:1.45;color:#6a5b3d;margin:13px 2px 0}
+.thanks{font-size:15px;color:#f3d78d;font-weight:bold;margin:18px 0 0}.small{font-size:11px;color:#d8dce5;margin-top:6px}
+button.reset{margin-top:14px;background:#d7b45d;color:#1c2230;border:0;border-radius:30px;padding:10px 18px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">GS STONE JEWELRY</div>
+  <div class="tag" id="tagline">A LITTLE SURPRISE FOR YOU</div>
+  <nav class="langs" aria-label="Choose language">
+    <button type="button" data-lang="gu">ગુજરાતી</button>
+    <button type="button" data-lang="hi">हिन्दी</button>
+    <button type="button" data-lang="en" class="active">English</button>
+  </nav>
+  <section class="card">
+    <div class="eyebrow" id="eyebrow">THANK YOU FOR SHOPPING WITH US</div>
+    <h1 class="headline" id="headline">Scratch & Reveal</h1>
+    <p class="hint" id="hint">Scratch the silver layer to reveal your discount!</p>
+    <div class="scratch-area" id="area">
+      <div class="reveal">
+        <div class="amount" id="amount">₹10</div>
+        <div class="msg" id="prizeMsg">OFF YOUR NEXT DIRECT PURCHASE</div>
+      </div>
+      <canvas id="scratch" aria-label="Scratch to reveal your discount"></canvas>
+    </div>
+    <p class="instruction" id="instruction">☝️ Use your finger or mouse to scratch</p>
+    <p class="terms" id="terms">One-time discount on your next direct purchase from GS Stone Jewelry. Not redeemable for cash. Show this card when ordering. Marketplace orders are excluded unless a matching offer is officially available there.</p>
+  </section>
+  <div class="thanks" id="thanks">THANK YOU ❤️</div>
+  <div class="small" id="closing">We appreciate your trust and support.</div>
+  <button class="reset" id="reset" type="button">Preview again</button>
+</main>
+<script>
+const translations={
+ en:{tagline:"A LITTLE SURPRISE FOR YOU",eyebrow:"THANK YOU FOR SHOPPING WITH US",headline:"Scratch & Reveal",hint:"Scratch the silver layer to reveal your discount!",prize:"OFF YOUR NEXT DIRECT PURCHASE",instruction:"☝️ Use your finger or mouse to scratch",terms:"One-time discount on your next direct purchase from GS Stone Jewelry. Not redeemable for cash. Show this card when ordering. Marketplace orders are excluded unless a matching offer is officially available there.",thanks:"THANK YOU ❤️",closing:"We appreciate your trust and support.",reset:"Preview again"},
+ gu:{tagline:"તમારા માટે એક નાનકડી સરપ્રાઇઝ",eyebrow:"અમારી પાસેથી ખરીદી કરવા બદલ આભાર",headline:"સ્ક્રેચ કરો અને જાણો",hint:"ડિસ્કાઉન્ટ જોવા માટે સિલ્વર પડ ઘસો!",prize:"તમારી આગામી સીધી ખરીદી પર ડિસ્કાઉન્ટ",instruction:"☝️ આંગળી અથવા માઉસથી ઘસો",terms:"GS Stone Jewelry પાસેથી તમારી આગામી સીધી ખરીદી પર એક વખત વાપરી શકાય તેવું ડિસ્કાઉન્ટ. રોકડમાં બદલી શકાશે નહીં. ઓર્ડર કરતી વખતે આ કાર્ડ બતાવો. માર્કેટપ્લેસના ઓર્ડર પર લાગુ નહીં પડે, સિવાય કે ત્યાં અલગથી ઓફર ઉપલબ્ધ હોય.",thanks:"ખૂબ ખૂબ આભાર ❤️",closing:"તમારા વિશ્વાસ અને સહકાર માટે આભાર.",reset:"ફરીથી પ્રિવ્યૂ જુઓ"},
+ hi:{tagline:"आपके लिए एक छोटा सा सरप्राइज़",eyebrow:"हमसे खरीदारी करने के लिए धन्यवाद",headline:"स्क्रैच करें और देखें",hint:"डिस्काउंट देखने के लिए सिल्वर परत हटाएँ!",prize:"आपकी अगली सीधी खरीदारी पर छूट",instruction:"☝️ उंगली या माउस से स्क्रैच करें",terms:"GS Stone Jewelry से आपकी अगली सीधी खरीदारी पर एक बार इस्तेमाल होने वाली छूट। नकद में नहीं बदली जा सकती। ऑर्डर करते समय यह कार्ड दिखाएँ। मार्केटप्लेस ऑर्डर पर लागू नहीं, जब तक वहाँ अलग से यह ऑफर उपलब्ध न हो।",thanks:"बहुत-बहुत धन्यवाद ❤️",closing:"आपके भरोसे और सहयोग के लिए धन्यवाद।",reset:"फिर से प्रीव्यू देखें"}
+};
+let prize=10;let drawing=false,done=false;
+const canvas=document.getElementById('scratch'),ctx=canvas.getContext('2d',{willReadFrequently:true}),area=document.getElementById('area');
+function newPrize(){prize=Math.floor(Math.random()*6)+10;document.getElementById('amount').textContent='₹'+prize}
+function cover(){
+ const r=area.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const g=ctx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#e7e9ed');g.addColorStop(.48,'#aeb4bf');g.addColorStop(1,'#f1f2f4');
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+ for(let i=0;i<75;i++){ctx.fillStyle=i%2?'#ffffff55':'#66708033';ctx.fillRect(Math.random()*r.width,Math.random()*r.height,Math.random()*38+7,1)}
+ ctx.fillStyle='#303846';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 17px Arial';ctx.fillText('SCRATCH HERE',r.width/2,r.height/2-7);ctx.font='12px Arial';ctx.fillText('✦  ✦  ✦',r.width/2,r.height/2+19);
+ ctx.globalCompositeOperation='destination-out';done=false;drawing=false;
+}
+function applyLang(lang){const t=translations[lang];document.documentElement.lang=lang;Object.keys(t).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=t[k]});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang))}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function scratch(e){if(!drawing||done)return;const p=point(e);ctx.beginPath();ctx.arc(p.x,p.y,20,0,Math.PI*2);ctx.fill();check()}
+function check(){const w=canvas.width,h=canvas.height,d=ctx.getImageData(0,0,w,h).data;let clear=0;for(let i=3;i<d.length;i+=4)if(d[i]===0)clear++;if(clear/(d.length/4)>.4){done=true;ctx.clearRect(0,0,canvas.width,canvas.height)}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e)});canvas.addEventListener('pointermove',scratch);canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+document.getElementById('reset').addEventListener('click',()=>{newPrize();cover()});
+newPrize();cover();applyLang('en');
+</script>
+</body></html>
